@@ -32,10 +32,12 @@ The host was an HP Victus 15-fa2197TX with a Core i5-13420H and RTX 3050 6 GB La
 
 [Evidence and reproduction notes](docs/tab4-evidence.md) describe what the measurements do and do not establish.
 
-## Build and use
+## Download, build, and use
+
+[Download the signed Tab 4 pre-release APK](https://github.com/harii4/usbcd-low-end/releases/tag/tab4-v0.1.0). This APK was hardware-tested only on the SM-T530NU.
 
 Use the upstream Windows 11 host and its bundled driver. Build the Android client from `android/` with JDK 17 and Android SDK 35 using `gradlew.bat :app:assembleDebug`. For a local test APK, use your own signing key. Android requires a matching certificate for an in-place update. Back up anything you need before replacing an existing package signed with a different key.
 
 Install the APK over ADB, authorize USB debugging, and open USBCD on the tablet. On the tested build, pressing Home ends the session and releases the encoder. On Windows, the tablet can be arranged in **Settings → System → Display**.
 
-The local APK used for testing was built by patching and re-signing the upstream APK. The Kotlin source in this repository implements the same changes. Its Gradle build has not been independently tested here, and published benchmarks are from the tested APKs.
+Earlier benchmarks were recorded with locally patched APKs. The public release was built from Kotlin source with Gradle in [GitHub Actions](https://github.com/harii4/usbcd-low-end/actions/runs/49279700842), passed the Android unit tests, and averaged **45.2 presented FPS** over 18 complete seconds in a separate live Tab 4 test (40–49 FPS per second).

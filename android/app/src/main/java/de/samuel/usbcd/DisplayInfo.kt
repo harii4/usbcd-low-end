@@ -212,7 +212,8 @@ object DisplayInfo {
             .put("name", name)
             .put("width", w)
             .put("height", h)
-            .put("refresh", mode.refreshRate.toDouble())
+            .put("refresh", if (Tab4StreamPolicy.isTarget()) minOf(mode.refreshRate, 60f).toDouble()
+                else mode.refreshRate.toDouble())
             .put("density_dpi", densityDpi)
             // echte Pixeldichte: daraus berechnet der PC die Displaygröße für die Windows-Skalierung
             .put("xdpi", xdpi.toDouble())

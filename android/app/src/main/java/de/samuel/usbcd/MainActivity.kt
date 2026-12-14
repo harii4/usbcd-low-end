@@ -154,7 +154,7 @@ class MainActivity : Activity(), SurfaceHolder.Callback {
             onStillHide = { runOnUiThread { hideStill() } },
             selfTest = { SelfTest.message(applicationContext, decoders) },
             onSelfTestSent = { CrashLog.clear(applicationContext) },
-        ).also { it.start() }
+        )
         updateRotation()
         getSystemService(DisplayManager::class.java)?.registerDisplayListener(displayListener, ui)
         // Webcam: die Selfie-Kamera oder die am PC gewählte, nur solange der PC sie anfordert
@@ -165,6 +165,7 @@ class MainActivity : Activity(), SurfaceHolder.Callback {
             displayRotation = { rotationDeg },
         )
         input = InputForwarder { type, payload -> server?.send(type, payload) ?: false }
+        server?.let { Tab4StreamPolicy.start(this, it) }
     }
 
     // --- Touch und S Pen → PC ---------------------------------------------------
@@ -351,6 +352,7 @@ class MainActivity : Activity(), SurfaceHolder.Callback {
         // im Hintergrund sperrt Android die Kamera – sauber beenden
         camera?.setForeground(false)
         super.onStop()
+        if (Tab4StreamPolicy.isTarget()) finish()
     }
 
     /** Vom PC erneut gestartet (App lief schon): neues Sitzungsgeheimnis übernehmen. */

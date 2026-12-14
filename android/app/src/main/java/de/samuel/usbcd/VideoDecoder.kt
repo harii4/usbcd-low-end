@@ -374,6 +374,8 @@ class VideoDecoder(
     private fun format(cfg: Config, extended: Boolean): MediaFormat {
         val f = MediaFormat.createVideoFormat(cfg.mime, cfg.width, cfg.height)
         f.setInteger(MediaFormat.KEY_MAX_INPUT_SIZE, maxOf(cfg.width * cfg.height, 2 shl 20))
+        // The legacy Tab 4 decoder rejects the low-latency option.
+        if (Tab4StreamPolicy.isTarget()) return f
         if (Build.VERSION.SDK_INT >= 30) f.setInteger(MediaFormat.KEY_LOW_LATENCY, 1)
         if (extended) {
             f.setInteger(MediaFormat.KEY_PRIORITY, 0) // Echtzeit
